@@ -1,0 +1,41 @@
+{
+  "format": "bar-testmodel",
+  "version": 1,
+  "name": "portal_frame_01",
+  "description": "Fixed-base steel portal frame 6 m x 4 m in the XZ plane. LC1: UDL 5 kN/m on the beam (gravity, +Z). LC2: 10 kN horizontal at the top-left node. CO1 = 1.35 LC1 + 1.5 LC2.",
+  "tags": ["P2-09", "linear-static", "2d-in-3d"],
+  "model_type": "3D",
+  "materials": [{ "no": 1, "name": "S235" }],
+  "sections": [{ "no": 1, "name": "IPE 300", "material": 1 }],
+  "nodes": [
+    { "no": 1, "xyz": [0.0, 0.0, 0.0] },
+    { "no": 2, "xyz": [0.0, 0.0, -4.0] },
+    { "no": 3, "xyz": [6.0, 0.0, -4.0] },
+    { "no": 4, "xyz": [6.0, 0.0, 0.0] }
+  ],
+  "members": [
+    { "no": 1, "type": "beam", "nodes": [1, 2], "section": 1, "rotation_deg": 0 },
+    { "no": 2, "type": "beam", "nodes": [2, 3], "section": 1, "rotation_deg": 0 },
+    { "no": 3, "type": "beam", "nodes": [3, 4], "section": 1, "rotation_deg": 0 }
+  ],
+  "member_hinges": [],
+  "nodal_supports": [
+    { "no": 1, "nodes": [1, 4], "translation": ["inf", "inf", "inf"], "rotation": ["inf", "inf", "inf"] }
+  ],
+  "static_analysis": { "type": "linear" },
+  "load_cases": [
+    {
+      "no": 1, "name": "UDL on beam", "self_weight": false,
+      "nodal_loads": [],
+      "member_loads": [
+        { "members": [2], "kind": "force", "distribution": "uniform", "direction": "global_z", "magnitude": 5000.0 }
+      ]
+    },
+    {
+      "no": 2, "name": "Horizontal load", "self_weight": false,
+      "nodal_loads": [{ "nodes": [2], "force": [10000.0, 0.0, 0.0], "moment": [0.0, 0.0, 0.0] }],
+      "member_loads": []
+    }
+  ],
+  "load_combinations": [{ "no": 1, "name": "1.35*LC1 + 1.5*LC2", "items": [[1, 1.35], [2, 1.5]] }]
+}
