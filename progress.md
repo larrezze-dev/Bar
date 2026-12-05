@@ -48,7 +48,7 @@ Tareas: 8 hechas · 1 en curso · 1 bloqueadas · 168 en total
 - Decisiones: directiva del usuario — la API de Dlubal solo para desarrollo, nunca en el producto (CLAUDE.md §2, comprobación automática en check.ps1). Commits y push automáticos tras cada tarea (CLAUDE.md §7).
 - Bloqueos: P0-07 sigue esperando la clave de API de Dlubal.
 - Siguiente paso: P0-11/P0-12 (exploración de resultados y bibliotecas en la interfaz) y empezar P1 (unidades, almacén de objetos, deshacer/rehacer).
-- Qué puedes probar: ejecuta `C:\_MyFiles\Coding\Baruild\debugin\Bar.exe`. Debe abrirse la ventana «Bar 0.0.1» con los paneles Model (Structure/Loads/Results), Properties y Messages, y el menú Help > About Bar. Todavía no hay modelo ni cálculo: es el esqueleto.
+- Qué puedes probar: ejecuta `C:\_MyFiles\Coding\Bar\build\debug\bin\Bar.exe`. Debe abrirse la ventana «Bar 0.0.1» con los paneles Model (Structure/Loads/Results), Properties y Messages, y el menú Help > About Bar. Todavía no hay modelo ni cálculo: es el esqueleto.
 
 ### 2026-12-05 — Sesión 1 — Fase P0: toolchain, esqueleto e inventarios
 
