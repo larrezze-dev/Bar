@@ -1,16 +1,16 @@
 # Progreso — Bar
 
-_Generado automáticamente por `tools/update_progress.py` el 2026-12-05 19:04. No editar a mano._
+_Generado automáticamente por `tools/update_progress.py` el 2026-12-05 21:53. No editar a mano._
 
-**Avance global (ponderado): 4.4 %**  `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+**Avance global (ponderado): 5.1 %**  `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
-Tareas: 5 hechas · 4 en curso · 1 bloqueadas · 168 en total
+Tareas: 8 hechas · 1 en curso · 1 bloqueadas · 168 en total
 
 ## Fases
 
 | Fase | Nombre | Avance | Hechas / Total |
 |---|---|---|---|
-| P0 | Bootstrap, toolchain & discovery | `████████████░░░░░░░░` 62.0 % | 5 / 12 |
+| P0 | Bootstrap, toolchain & discovery | `██████████████░░░░░░` 72.0 % | 8 / 12 |
 | P1 | Core & model | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 16 |
 | P2 | Linear static solver | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 15 |
 | P3 | GUI shell & graphic editor | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 16 |
@@ -26,10 +26,7 @@ Tareas: 5 hechas · 4 en curso · 1 bloqueadas · 168 en total
 
 ## En curso
 
-- **P0-01** Toolchain: VS 2026 (C++, present), CMake, Ninja, vcpkg, Qt 6 (LGPL), clang-format; record versions in docs/DECISIONS.md
-- **P0-02** git init, .gitignore, .clang-format, CMakeLists.txt, CMakePresets.json, vcpkg.json; empty Qt app "Bar" builds & runs; GoogleTest wired
 - **P0-08** Neutral test-model format (JSON, see tests/oracle/FORMAT.md) + RSTAB builder; export the bundled example .rs9 models to neutral format
-- **P0-09** CI-like local script: build + unit tests + golden oracle tests in one command (tools/check.ps1)
 
 ## Bloqueadas
 
@@ -44,6 +41,14 @@ Tareas: 5 hechas · 4 en curso · 1 bloqueadas · 168 en total
 - **P1-03** Command layer with undo/redo, macro commands, change events
 
 ## Últimas sesiones
+
+### 2026-12-05 — Sesión 1b — La app compila y arranca
+
+- Hecho: Qt 6.12 compilado con vcpkg (1,4 h, una compilación a la vez por falta de RAM). Bar compila sin avisos (warnings como errores), 2 tests unitarios OK, la ventana arranca (prueba automática con captura `tools/smoke_gui.ps1`). Corregido el despliegue de plugins de Qt (plataforma y estilo). `tools/check.ps1` completo en verde. P0-01, P0-02, P0-09 terminadas.
+- Decisiones: directiva del usuario — la API de Dlubal solo para desarrollo, nunca en el producto (CLAUDE.md §2, comprobación automática en check.ps1). Commits y push automáticos tras cada tarea (CLAUDE.md §7).
+- Bloqueos: P0-07 sigue esperando la clave de API de Dlubal.
+- Siguiente paso: P0-11/P0-12 (exploración de resultados y bibliotecas en la interfaz) y empezar P1 (unidades, almacén de objetos, deshacer/rehacer).
+- Qué puedes probar: ejecuta `C:\_MyFiles\Coding\Baruild\debugin\Bar.exe`. Debe abrirse la ventana «Bar 0.0.1» con los paneles Model (Structure/Loads/Results), Properties y Messages, y el menú Help > About Bar. Todavía no hay modelo ni cálculo: es el esqueleto.
 
 ### 2026-12-05 — Sesión 1 — Fase P0: toolchain, esqueleto e inventarios
 

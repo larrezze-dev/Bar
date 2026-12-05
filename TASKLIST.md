@@ -7,15 +7,15 @@ Format (parsed by `tools/update_progress.py` — keep it):
 - A task is `[x]` only with tests (unit + oracle where applicable). See CLAUDE.md §5.
 
 ## P0 — Bootstrap, toolchain & discovery
-- [~] P0-01 Toolchain: VS 2026 (C++, present), CMake, Ninja, vcpkg, Qt 6 (LGPL), clang-format; record versions in docs/DECISIONS.md {w=2}
-- [~] P0-02 git init, .gitignore, .clang-format, CMakeLists.txt, CMakePresets.json, vcpkg.json; empty Qt app "Bar" builds & runs; GoogleTest wired {w=2}
+- [x] P0-01 Toolchain: VS 2026 (C++, present), CMake, Ninja, vcpkg, Qt 6 (LGPL), clang-format; record versions in docs/DECISIONS.md {w=2}
+- [x] P0-02 git init, .gitignore, .clang-format, CMakeLists.txt, CMakePresets.json, vcpkg.json; empty Qt app "Bar" builds & runs; GoogleTest wired {w=2}
 - [x] P0-03 tools/extract_inventory.py: parse RSTAB rstab/*.proto → docs/inventory/objects.md (object types, fields, enums) — our own summary, no proto copies {w=3}
 - [x] P0-04 Crawl RSTAB 9 online manual (188 chapters + 19 add-on manuals); build docs/specs/manual_index.md (chapters → our summaries → TASKLIST IDs) {w=3}
 - [x] P0-05 Inventory of RSTAB content coverage: list of standards/national annexes, section families, material families, load zone maps (6/7 DBs encrypted → via API enums, Geo-Zone, UI; see DECISIONS Q4) → docs/inventory/content.md {w=2}
 - [x] P0-06 UI discovery (UI Automation; pass 1: menus, navigator, tables, base data, ~60 object dialogs) → docs/inventory/ui_features.md {w=3}
 - [!] P0-07 Oracle harness: check API connectivity & subscription; script builds a 2-member frame in RSTAB, calculates, reads results to JSON {w=3} — BLOCKED: API key required (Dlubal Extranet > API & Cloud, Free plan); builder ready, dry-run OK
 - [~] P0-08 Neutral test-model format (JSON, see tests/oracle/FORMAT.md) + RSTAB builder; export the bundled example .rs9 models to neutral format {w=2}
-- [~] P0-09 CI-like local script: build + unit tests + golden oracle tests in one command (tools/check.ps1)
+- [x] P0-09 CI-like local script: build + unit tests + golden oracle tests in one command (tools/check.ps1)
 - [x] P0-10 ADRs: 001 stack, 002 file format, 003 renderer, 004 solver libraries, 005 clean-room policy
 - [ ] P0-11 UI discovery pass 2 on a calculated model: Navigator Results/Printout tabs, Results menu, result tables & dialogs → ui_features.md
 - [ ] P0-12 UI discovery: material/section library browsers (families, grades, counts), parametric/built-up section dialogs, joist series, design add-on configuration dialogs per standard {w=2}

@@ -29,6 +29,7 @@ Step 'product independence (no Dlubal API/files in src/)' {
 Step "configure ($Preset)" { cmake --preset $Preset }
 Step "build ($Preset)"     { cmake --build --preset $Preset }
 Step 'unit tests'          { ctest --preset $Preset }
+Step 'GUI smoke test'      { & "$PSScriptRoot\smoke_gui.ps1" -Exe "build\$Preset\bin\Bar.exe" }
 
 $rstabPy = 'C:\Program Files\Dlubal\RSTAB 9.16\bin\python.exe'
 if (Test-Path $rstabPy) {

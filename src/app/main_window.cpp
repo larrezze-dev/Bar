@@ -59,6 +59,10 @@ void MainWindow::createDocks() {
     log->appendPlainText(tr("%1 started.").arg(QString::fromStdString(core::version_string())));
     msgDock->setWidget(log);
     addDockWidget(Qt::BottomDockWidgetArea, msgDock);
+
+    // Sensible initial sizes; QDockWidget otherwise shrinks side docks to their minimum hint.
+    resizeDocks({treeDock, propDock}, {280, 320}, Qt::Horizontal);
+    resizeDocks({msgDock}, {160}, Qt::Vertical);
 }
 
 void MainWindow::showAbout() {
