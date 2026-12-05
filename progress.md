@@ -1,46 +1,58 @@
 # Progreso — Bar
 
-_Generado automáticamente por `tools/update_progress.py` el 2026-12-05 17:36. No editar a mano._
+_Generado automáticamente por `tools/update_progress.py` el 2026-12-05 19:04. No editar a mano._
 
-**Avance global (ponderado): 0.0 %**  `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+**Avance global (ponderado): 4.4 %**  `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
-Tareas: 0 hechas · 0 en curso · 0 bloqueadas · 119 en total
+Tareas: 5 hechas · 4 en curso · 1 bloqueadas · 168 en total
 
 ## Fases
 
 | Fase | Nombre | Avance | Hechas / Total |
 |---|---|---|---|
-| P0 | Bootstrap, toolchain & discovery | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 10 |
-| P1 | Core & model | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 11 |
-| P2 | Linear static solver | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 10 |
-| P3 | GUI shell & graphic editor | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 12 |
-| P4 | Sections & materials | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 7 |
-| P5 | Loads & combinations | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 13 |
-| P6 | Nonlinear analysis | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 9 |
-| P7 | Results & report | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 7 |
-| P8 | Dynamic & stability add-ons | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 9 |
-| P9 | Design add-ons | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 14 |
-| P10 | Interop & automation | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 5 |
-| P11 | Advanced modelling & standards breadth | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 6 |
+| P0 | Bootstrap, toolchain & discovery | `████████████░░░░░░░░` 62.0 % | 5 / 12 |
+| P1 | Core & model | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 16 |
+| P2 | Linear static solver | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 15 |
+| P3 | GUI shell & graphic editor | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 16 |
+| P4 | Sections & materials | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 8 |
+| P5 | Loads & combinations | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 18 |
+| P6 | Nonlinear analysis | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 15 |
+| P7 | Results & report | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 12 |
+| P8 | Dynamic & stability add-ons | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 12 |
+| P9 | Design add-ons | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 18 |
+| P10 | Interop & automation | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 9 |
+| P11 | Advanced modelling & standards breadth | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 11 |
 | P12 | Localisation & release | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 6 |
 
 ## En curso
 
-- (nada)
+- **P0-01** Toolchain: VS 2026 (C++, present), CMake, Ninja, vcpkg, Qt 6 (LGPL), clang-format; record versions in docs/DECISIONS.md
+- **P0-02** git init, .gitignore, .clang-format, CMakeLists.txt, CMakePresets.json, vcpkg.json; empty Qt app "Bar" builds & runs; GoogleTest wired
+- **P0-08** Neutral test-model format (JSON, see tests/oracle/FORMAT.md) + RSTAB builder; export the bundled example .rs9 models to neutral format
+- **P0-09** CI-like local script: build + unit tests + golden oracle tests in one command (tools/check.ps1)
 
 ## Bloqueadas
 
-- (nada)
+- **P0-07** Oracle harness: check API connectivity & subscription; script builds a 2-member frame in RSTAB, calculates, reads results to JSON  — BLOCKED: API key required (Dlubal Extranet > API & Cloud, Free plan); builder ready, dry-run OK
 
 ## Próximas tareas
 
-- **P0-01** Install toolchain: VS 2022 Build Tools (C++), CMake, Ninja, vcpkg, Qt 6 (LGPL), clang-format; record versions in docs/DECISIONS.md
-- **P0-02** git init, .gitignore, .clang-format, CMakeLists.txt, CMakePresets.json, vcpkg.json; empty Qt app "Bar" builds & runs; GoogleTest wired
-- **P0-03** tools/extract_inventory.py: parse RSTAB rstab/*.proto → docs/inventory/objects.md (object types, fields, enums) — our own summary, no proto copies
-- **P0-04** Crawl RSTAB 9 online manual (Chrome tools); build docs/specs/manual_index.md (chapters → our summaries → TASKLIST IDs)
-- **P0-05** Inventory of RSTAB content coverage: list of standards/national annexes, section families, material families, load zone maps (query DBs for names/counts only) → docs/inventory/content.md
+- **P0-11** UI discovery pass 2 on a calculated model: Navigator Results/Printout tabs, Results menu, result tables & dialogs → ui_features.md
+- **P0-12** UI discovery: material/section library browsers (families, grades, counts), parametric/built-up section dialogs, joist series, design add-on configuration dialogs per standard
+- **P1-01** core/units: SI internal, unit systems, display units & decimals per quantity
+- **P1-02** core/ids & object store: typed tables, numbering, comments, user-defined names
+- **P1-03** Command layer with undo/redo, macro commands, change events
 
 ## Últimas sesiones
+
+### 2026-12-05 — Sesión 1 — Fase P0: toolchain, esqueleto e inventarios
+
+- Hecho: toolchain detectado (VS 2026 Insiders: MSVC 19.52, CMake 4.3, Ninja, clang-format) + vcpkg propio; esqueleto CMake/Qt/GoogleTest (sin compilar aún); formato neutro de modelos de prueba + builder RSTAB validado en seco; tools/check.ps1; inventarios completos: esquema API (147 objetos, 12 800 campos), contenido (496 normas, 94 países con mapas), manual (188 capítulos + 19 manuales de add-ons, 23 specs), interfaz (menús, navegador, tablas, ~60 diálogos). TASKLIST pasa de 119 a 168 tareas, con correcciones (nodo «sobre línea», rotación «superficie», apoyos en barra continuos, historia temporal no lineal explícita, vidrio solo combinaciones).
+- Decisiones: ADR-006 (oráculo vía API: ~7 llamadas por caso, modelo nuevo y cerrado sin guardar, resultados guardados en el repo). Q4: 6 de 7 bases de datos de RSTAB están cifradas → no se descifran; se usa API/Geo-Zone/interfaz.
+- Bloqueos: (1) P0-07 necesita tu clave de API Dlubal (plan Free). (2) La compilación de Qt con vcpkg fue detenida por falta de memoria (3 GB libres de 16); pendiente de relanzar con menos paralelismo.
+- Incidente: durante la exploración de la interfaz, ~450 pulsaciones de flechas/Inicio/AvPág fueron a la ventana «DeepSeek Harness» en vez de a RSTAB (sin texto ni Enter). Desde entonces solo se usan clics dirigidos a la ventana de RSTAB.
+- Siguiente paso: relanzar vcpkg → compilar y ejecutar la app (cierra P0-01/P0-02/P0-09); con la clave, primer caso de oráculo (P0-07) y exportar los ejemplos .rs9 (P0-08); luego P0-11/P0-12 y empezar P1.
+- Qué puedes probar: abre `progress.html` (168 tareas, P0 al ~60 %). Puedes leer `docs/inventory/content_summary.md` y `docs/specs/manual_index.md` para ver el alcance detectado.
 
 ### 2026-12-05 — Sesión 0 — Arranque del proyecto
 

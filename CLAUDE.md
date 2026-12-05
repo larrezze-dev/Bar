@@ -151,7 +151,21 @@ End (always, even if interrupted early):
 2. Add a dated entry on top of `docs/SESSION_LOG.md`: done, decisions, blockers, next step,
    **what the user can test now** (exact steps in Spanish).
 3. Run `python tools/update_progress.py` → regenerates `progress.md` and `progress.html`.
-4. Commit (if the user has enabled git commits) with a message referencing task IDs.
+4. Commit and push (see "Git workflow" below).
+
+### Git workflow (directive from the user, 2026-12-05)
+
+- **Commit and push are mandatory and need no further confirmation.** Remote: `origin`
+  (https://github.com/larrezze-dev/Bar.git), branch `main`.
+- Commit after **every completed task** (or coherent sub-step of a big task) and at the end of every
+  session; push right after each commit (`git push origin main`).
+- Message: `<TASK-IDs>: <imperative summary>` (e.g. `P2-01: add 3D Timoshenko beam element`), body
+  with details if useful, ending with the attribution line required by the environment.
+- Before committing: build and unit tests must pass (`tools/check.ps1`), or the commit message
+  says `WIP` and why. Never commit build outputs, `vcpkg_installed/`, `reference/` (Dlubal
+  screenshots), API keys or `%LOCALAPPDATA%\Dlubal\api\config.ini` contents.
+- Never force-push or rewrite pushed history. If a push is rejected, `git pull --rebase` and retry;
+  report conflicts to the user instead of resolving them destructively.
 
 ## 8. Things to avoid
 
