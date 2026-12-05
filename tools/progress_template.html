@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bar — Progreso del desarrollo</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #1d232b; --muted: #66707c; --line: #e3e6ea;
+    --done: #2e8b57; --doing: #d89614; --blocked: #c0392b; --todo: #c9ced5; --accent: #2a6bd1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14171b; --card: #1c2026; --ink: #e7eaee; --muted: #9aa3ad; --line: #2b3038; --todo: #3a414b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 28px 32px 8px; }
+  h1 { margin: 0; font-size: 24px; }
+  .sub { color: var(--muted); font-size: 13px; }
+  main { padding: 16px 32px 40px; display: grid; gap: 20px; grid-template-columns: repeat(12, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .kpis { grid-column: span 12; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  .kpi .v { font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .kpi .l { color: var(--muted); font-size: 13px; }
+  .phases { grid-column: span 8; }
+  .side { grid-column: span 4; display: grid; gap: 20px; align-content: start; }
+  @media (max-width: 1000px) { .phases, .side { grid-column: span 12; } }
+  h2 { font-size: 15px; margin: 0 0 12px; }
+  .ph { display: grid; grid-template-columns: 44px 1fr 64px; gap: 10px; align-items: center; padding: 7px 0; cursor: pointer; border-top: 1px solid var(--line); }
+  .ph:first-of-type { border-top: 0; }
+  .ph .id { font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ph .pct { text-align: right; font-variant-numeric: tabular-nums; }
+  .track { height: 8px; border-radius: 4px; background: var(--todo); display: flex; overflow: hidden; margin-top: 4px; }
+  .track span { height: 100%; }
+  .s-done { background: var(--done); } .s-doing { background: var(--doing); } .s-blocked { background: var(--blocked); }
+  .tasks { display: none; grid-column: 2 / 4; margin: 4px 0 6px; }
+  .ph.open + .tasks { display: block; }
+  .task { display: flex; gap: 8px; font-size: 13px; padding: 2px 0; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 6px; flex: none; background: var(--todo); }
+  .tid { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; width: 56px; }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { font-size: 13px; padding: 4px 0; border-top: 1px solid var(--line); }
+  ul.plain li:first-child { border-top: 0; }
+  .log h3 { font-size: 13px; margin: 12px 0 4px; }
+  .log pre { white-space: pre-wrap; font: 12.5px/1.45 system-ui, sans-serif; margin: 0; color: var(--ink); }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 8px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bar — panel de progreso</h1>
+  <div class="sub" id="gen"></div>
+</header>
+<main>
+  <section class="kpis" id="kpis"></section>
+  <section class="card phases">
+    <h2>Fases (clic para ver tareas)</h2>
+    <div class="legend">
+      <span><i class="s-done"></i>Hecho</span><span><i class="s-doing"></i>En curso</span>
+      <span><i class="s-blocked"></i>Bloqueado</span><span><i style="background:var(--todo)"></i>Pendiente</span>
+    </div>
+    <div id="phases"></div>
+  </section>
+  <aside class="side">
+    <section class="card"><h2>En curso</h2><ul class="plain" id="doing"></ul></section>
+    <section class="card"><h2>Bloqueadas</h2><ul class="plain" id="blocked"></ul></section>
+    <section class="card"><h2>Próximas</h2><ul class="plain" id="next"></ul></section>
+    <section class="card log"><h2>Últimas sesiones</h2><div id="log"></div></section>
+  </aside>
+</main>
+<script>
+const D = /*__DATA__*/null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+if (!D) { document.body.innerHTML = "<p style='padding:32px'>Ejecuta <code>python tools/update_progress.py</code> para generar este panel.</p>"; }
+else {
+  $("gen").textContent = "Actualizado: " + D.now + " · se regenera desde TASKLIST.md";
+  const all = D.phases.flatMap(p => p.tasks);
+  const n = s => all.filter(t => t.status === s).length;
+  const active = D.phases.find(p => p.pct < 100) || D.phases[D.phases.length - 1];
+  $("kpis").innerHTML = [
+    [D.total + " %", "Avance global (ponderado)"],
+    [n("done") + " / " + all.length, "Tareas hechas"],
+    [n("doing"), "En curso"],
+    [n("blocked"), "Bloqueadas"],
+    [active ? active.id : "-", "Fase activa: " + (active ? esc(active.title) : "")],
+  ].map(([v, l]) => `<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+
+  const color = s => s === "done" ? "var(--done)" : s === "doing" ? "var(--doing)" : s === "blocked" ? "var(--blocked)" : "var(--todo)";
+  $("phases").innerHTML = D.phases.map(p => {
+    const tw = p.tasks.reduce((a, t) => a + t.w, 0) || 1;
+    const seg = s => (100 * p.tasks.filter(t => t.status === s).reduce((a, t) => a + t.w, 0) / tw).toFixed(2);
+    return `<div class="ph" onclick="this.classList.toggle('open')">
+        <div class="id">${p.id}</div>
+        <div><div>${esc(p.title)}</div>
+          <div class="track"><span class="s-done" style="width:${seg("done")}%"></span><span class="s-doing" style="width:${seg("doing")}%"></span><span class="s-blocked" style="width:${seg("blocked")}%"></span></div></div>
+        <div class="pct">${p.pct} %</div></div>
+      <div class="tasks">${p.tasks.map(t => `<div class="task"><span class="dot" style="background:${color(t.status)}" title="${D.statusEs[t.status]}"></span><span class="tid">${t.id}</span><span>${esc(t.text)}</span></div>`).join("")}</div>`;
+  }).join("");
+
+  const li = list => list.length ? list.map(t => `<li><b>${t.id}</b> ${esc(t.text)}</li>`).join("") : "<li>(nada)</li>";
+  $("doing").innerHTML = li(all.filter(t => t.status === "doing"));
+  $("blocked").innerHTML = li(all.filter(t => t.status === "blocked"));
+  $("next").innerHTML = li(all.filter(t => t.status === "todo").slice(0, 6));
+  $("log").innerHTML = D.log.length ? D.log.map(e => `<h3>${esc(e.title)}</h3><pre>${esc(e.body)}</pre>`).join("") : "<p>(sin sesiones registradas)</p>";
+}
+</script>
+</body>
+</html>

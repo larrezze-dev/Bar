@@ -1,0 +1,25 @@
+Vamos por partes: quiero un programa completo de cálculo estructural basado en las capacidades de RSTab - todas las funcionalidades de RSTab, pero no un clon de la interfaz.
+
+Requisitos:
+
+* recrear absolutamente todas las funcionalidades de RStab utilizando rea
+* interacción conmigo: no pedirme screenshots ni ninguna acción en la app original. Mi papel será realizar pruebas en la nueva app según se desarrolle. Usa intensamente rea y las automatizaciones necesarias para obtener datos de la aplicación original. Puedes abrirla, actual sobre ella, hacer screenshots o video, instalar complementos que necesites para el desarrollo, etc...
+* dentro de ello incluir normativas, perfiles, editor gráfico
+* idiomas GUI: crearlo inicialmente en inglés y solamente una vez terminado el desarrollo crear la GUI en los idiomas existentes en RSTab
+* Lenguage de programación preferida: C++
+* Motores de cálculo y gráficos: mientras se mantengan las funcionalidades, caso sea necesario se pueden utilizar motores distintos pero que garanticen la misma fiabilidad, calidad, velocidad, etc...
+
+
+Ubicación actual de RStab: C:\Program Files\Dlubal\RSTAB 9.16
+
+Manual: https://www.dlubal.com/en/downloads-and-information/documents/online-manuals/rstab-9 - está lleno de links entrecruzados
+
+Características: https://www.dlubal.com/en/products/rstab-frame-and-truss-structures/rstab-9/what-is-rstab?srsltid=AY6E960vCmKjuA2382uS1AiR1PsdxgBpe8EK6MraVlsmjINKAjhOVLvv
+
+Necesito:
+CLAUDE.md
+PLANNING.md
+TASKLIST.md
+progress.md y progress.html (high-level dashboard para que yo pueda seguir el ritmo de desarrollo.
+Prompt inicial
+Cualquier otro archivo que consideres necesario para iniciar el proyecto.

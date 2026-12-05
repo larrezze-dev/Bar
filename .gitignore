@@ -1,0 +1,27 @@
+# Build
+/build/
+/out/
+/install/
+CMakeUserPresets.json
+/vcpkg_installed/
+*.user
+.vs/
+.vscode/
+*.pdb
+*.ilk
+*.obj
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Reference material captured from RSTAB (screenshots, videos, exports) — never redistributed
+/reference/
+
+# Bar result files
+*.barres
+
+# OS
+Thumbs.db
+.DS_Store
