@@ -17,8 +17,9 @@ Format (parsed by `tools/update_progress.py` — keep it):
 - [~] P0-08 Neutral test-model format (JSON, see tests/oracle/FORMAT.md) + RSTAB builder; export the bundled example .rs9 models to neutral format {w=2}
 - [x] P0-09 CI-like local script: build + unit tests + golden oracle tests in one command (tools/check.ps1)
 - [x] P0-10 ADRs: 001 stack, 002 file format, 003 renderer, 004 solver libraries, 005 clean-room policy
-- [~] P0-11 UI discovery pass 2 on a calculated model: Navigator Results/Printout tabs, Results menu, result tables & dialogs → ui_features.md
-- [~] P0-12 UI discovery: material/section library browsers (families, grades, counts), parametric/built-up section dialogs, joist series, design add-on configuration dialogs per standard {w=2}
+- [x] P0-11 UI discovery pass 2 on a calculated model: Navigator Results/Printout tabs, Results menu, result tables & dialogs → ui_features.md
+- [x] P0-12 UI discovery: material/section library browsers (families, grades, counts), parametric/built-up section dialogs, joist series, design add-on configuration dialogs per standard {w=2}
+- [ ] P0-13 UI observation pass 3: concrete/timber/aluminium/foundation/stress-strain ULS/SLS/fire configuration dialogs, steel fire/AISC configuration, timber/aluminium standardized sections and timber grades (use bundled example models: configs appear only once members exist)
 
 ## P1 — Core & model
 - [ ] P1-01 core/units: SI internal, unit systems, display units & decimals per quantity {w=2}
@@ -82,6 +83,9 @@ Format (parsed by `tools/update_progress.py` — keep it):
 - [ ] P4-06 Library browser UI (search, filters, favourites), section visualisation with dimensions {w=2}
 - [ ] P4-07 Cross-check against RSTAB values (oracle) — properties within tolerance
 - [ ] P4-08 Section options: mirroring, rotation, hybrid multi-material, thin-walled/massive switch, glulam curved/pitched/fish beams, FSM buckling; user material library {w=2}
+- [ ] P4-09 Material library browser: 2 000+ series with region/type/subtype/standard filters, incomplete-property flags, user materials and favourites
+- [ ] P4-10 Section name-key grammar (I, ITF, RHS, CHS, R_M1, 2I …) for parametric/built-up sections, used by import/export mapping and our API
+- [ ] P4-11 Virtual joist sections (SJI VJ/VJG designations) and the joist member type
 
 ## P5 — Loads & combinations
 - [ ] P5-01 Load cases (categories per standard, self-weight, analysis type per LC), actions & action categories {w=2}
@@ -133,6 +137,8 @@ Format (parsed by `tools/update_progress.py` — keep it):
 - [ ] P7-10 Parts lists; member strains & contact forces; result diagram overlays/smoothing; result dimensions
 - [ ] P7-11 Cost & CO2 estimation per material/section/member (unit rates, currency, report chapter) {w=2}
 - [ ] P7-12 Report extras: multi print, short report, 3D PDF, cover/header templates, saved table sets
+- [ ] P7-13 Result table manager: named table sets, per-category visible tables, ratio filters (none/max/≤1), colour bars in design tables
+- [ ] P7-14 Control panel: colour-scale editor (max/min, limits, value sets, colour sets), display factors, result filter by selection or number list
 
 ## P8 — Dynamic & stability add-ons
 - [ ] P8-01 Structure Stability: linear eigenvalue buckling (critical load factors, modes), effective lengths {w=3}
@@ -160,7 +166,7 @@ Format (parsed by `tools/update_progress.py` — keep it):
 - [ ] P9-06 Timber design EN 1995-1-1 ULS/SLS/fire, service classes, NDS / CSA O86 {w=4}
 ### Others
 - [ ] P9-07 Aluminum design EN 1999-1-1 / ADM {w=3}
-- [ ] P9-08 Glass: RSTAB 9 has only glass combination groups (DIN 18008, ASCE 7) — implement those; verify GlassDesign add-on scope in P0-12
+- [ ] P9-08 Glass: RSTAB 9 has only glass combination groups (DIN 18008, ASCE 7) — implement those; confirmed in P0-12: RSTAB 9.16 has no Glass design add-on
 - [ ] P9-09 Steel joints (component method EN 1993-1-8, templates) {w=5}
 - [ ] P9-10 Concrete foundations (isolated footings, geotechnical checks) {w=3}
 - [ ] P9-11 Craneway design (EN 1993-6) {w=3}
@@ -171,6 +177,9 @@ Format (parsed by `tools/update_progress.py` — keep it):
 - [ ] P9-16 Member connections for angle lattice structures (bolted angle-to-angle, automatic eccentricities)
 - [ ] P9-17 Product component library (tension rods, ropes, joist hangers, timber screws) from ETAs / ICC-ES {w=2}
 - [ ] P9-18 Second-generation Eurocodes (EN 1990/1992/1993/1995/1999) as separate standard modules {w=3}
+- [ ] P9-19 Design check catalogue with stable check IDs + clause references, check-details window with formula pane, report "intermediate results" {w=2}
+- [ ] P9-20 Design configuration objects (ULS/SLS/fire per add-on and standard edition) assigned to members/member sets, ratio-ignore thresholds, templates {w=2}
+- [ ] P9-21 Steel seismic requirement result tables (stability bracing, moment frames, brace and BRB connections)
 
 ## P10 — Interop & automation
 - [ ] P10-01 IFC 2x3/4 import/export (structural analysis view) {w=3}

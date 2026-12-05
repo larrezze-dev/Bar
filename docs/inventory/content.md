@@ -208,14 +208,188 @@ ArcelorMittal (2018). Parametric name keys: `I`, `T`, `RHS`, `R_M1`, `CIRCLE_M1`
 - **Next:** UK Blue Book (UB/UC/UBP/PFC/angles/hollow), AU, CA (CISC), IN (IS 808), CN (GB/T 11263/706/6728),
   JP (JIS), MX (IMCA), RU (GOST/STO ASChM 20-93), BR (Gerdau), cold-formed manufacturer series, timber
   standard sizes (EN 336, EN 14080 glulam, NDS/ALSC lumber sizes), aluminum (ADM, EN 755-9 shapes).
-- **Not readable here:** manufacturer lists, cold-formed series, timber/aluminum series and per-family counts
-  outside 3.2. Proposed task **P0-11** reads them from the library dialog (UI names/counts, REA UI tools).
+- **Manufacturer lists, cold-formed series and per-family counts:** now read from the library dialog, see §3.5
+  (UI observation P0-12). Timber/aluminium standardized series are still open (gap).
+
+### 3.5 RSTAB section library as seen in the UI (UI observation P0-12, 2026-12-05)
+
+Names and counts only; no dimension values were recorded.
+
+**Entry dialog "Select section from library"** (book button next to the section name). Its groups and the
+number of shape buttons in each:
+- Standardized: 20. Rolled steel families, timber rectangle and timber built-up.
+- Built-up: 17.
+- Composite: 4.
+- Parametric thin-walled: 60.
+- Bars: 11.
+- Parametric solid I: 45.
+- Parametric solid II: 25.
+- "My sections" (favourites, disabled when empty).
+- From RSECTION.
+- Stiffness matrix (disabled in RSTAB).
+
+That is 182 shape types in total. A parametric or built-up choice does not open a separate dialog. It switches
+the section dialog to a tab (*Parametric – thin-walled*, *Parametric – solid I*, *Built-up – steel*) with:
+- a shape palette;
+- a parameter tree (groups *Geometry*, *Welds*, *Shear*);
+- a sketch with symbols;
+- a live drawing.
+
+The section dialog also has these tabs:
+- Main data, with options shear-stiffness off, warping off, rotation, hybrid, thin-walled model, US notation,
+  cost estimate, CO₂ estimate, optimisation, stress smoothing, design wall-thickness reduction;
+- Section values, Points, Lines, Parts, Elements, Stress points, FE mesh;
+- Sub-panels EN 1993 and Sub-panels EN 1999.
+
+**Standardized steel ("Select section – Standardized – Steel")** has four parts:
+- left: 18 category toggles, single-select;
+- filters: Region, Manufacturer, Standard, Manufacturing type, Shape, Section origin, Size range (from/to), Section note;
+- series grid with columns *Series · Standard · Manufacturer · Region · Shape · Manufacturing type*;
+- section list (sizes) with a note marker, a drawing and a material combo, plus a search box and a favourites set
+  ("My sections | Main data").
+
+Values seen: 63 manufacturer values (incl. "--"), 234 standard values, 21 regions.
+
+| # | Category | Series | Sizes | Shapes (series) |
+|---|---|---|---|---|
+| 0 | I / H | 222 | 10 997 | parallel-flange I 166, tapered-flange I 43, welded I 10, mono-symmetric I 3 |
+| 1 | U / C | 200 | 5 586 | hot-rolled 94: parallel- and tapered-flange U, special C. Cold-formed 104: C, U, Σ (sigma), Ω (omega), CL/lipped, double/open variants. Welded 2 |
+| 2 | T | 80 | 4 922 | parallel-flange 54, tapered-flange 14, tapered flange + web 11, welded 1 |
+| 3 | L angles | 114 | (1 786 in the first 40 series) | hot-rolled equal 47 / unequal 44, cold-formed equal / unequal / lipped 22, welded 1 |
+| 4 | Double angles | 39 | n/c | 2L equal, 2L unequal with long legs back to back, 2L unequal with short legs back to back |
+| 5 | 60° angles | 1 | n/c | EN 10060 |
+| 6 | RHS / SHS | 112 | n/c | hot-finished 16, cold-formed 92, sharp-cornered / special 4 |
+| 7 | CHS / pipes | 116 | n/c | hot-finished 23, cold-formed 73, DN pipe 14, NPS pipe 6 |
+| 8 | Elliptical | 9 | n/c | EHS 7, semi-elliptical 2 |
+| 9 | Z | 35 | n/c | cold-formed Z / lipped Z 30, hot-rolled 5 |
+| 10 | Rails | 24 | n/c | crane rails (+ worn) 20, railway rails (+ worn) 4 |
+| 11 | Sheeting / decks | 43 | n/c | trapezoidal sheeting positive / negative 37, composite decks 3, non-composite decks 2, sinusoidal 1 |
+| 12 | Bars / cables | 74 | n/c | cables 20, flats 14, round 15, square 10, hexagon / octagon 5, bulb flats 6, half-round 2, wide plates 2 |
+| 13 | Rebar | 5 | n/c | EN 10080, DIN 488-2, ASTM A615 (imperial / metric), CSA G30.18 |
+| 14 | Prestressing bars | 7 | n/c | EN 10138-4 Y1030H / Y1100H / Y1230H, ASTM A722 (plain / deformed) |
+| 15 | Prestressing wire / strand | 34 | n/c | EN 10138-2/-3 grades, ASTM A416 / A421 / A910 |
+| 16 | Virtual joists | 2 | 5 214 | see §7 |
+| 17 | BRB | 1 | n/c | CoreBrace cross-shaped core |
+
+The series total is 1 118. n/c means the sizes were not counted: the per-series sweep was stopped by the host
+running low on memory after category 3.
+
+**EN series seen, with size counts:**
+- EN 10365:2017, ArcelorMittal (2018):
+  - IPE 18, IPE A 18, IPE AA 9, IPE O 13, IPE V 5, IPE 750 5;
+  - HE AA / A / B / M 24 each, HE C 12, HE 16;
+  - HD 42, HL 35, HLZ 4, J 10, IPN 21;
+  - UB 137, UBP 17, UC 46, UPE 14, UPN 18, PFC 16.
+- BS EN 10365 (British Steel): UB 94, UC 36, UBP 17, PFC 16, ASB 10, ½UB 68, ½UC 22.
+- DIN 1025-1..-5 / Euronorm 19-57, 53-62 generic series:
+  - HEA 24, HEB 24, HEM 25, IPE 18, I 20, INP 23;
+  - halved T sections: ½HEA / ½HEB / ½HEM 22, ½IPE 15, ½I 17;
+  - DIN 1026-1/-2 U 24, UPE 14.
+- EN 10055 T sections (NEN, Bouwen met Staal): HEAT / HEBT / HEMT 24 each, IPET 18.
+- EN 10056-1 angles: generic DIN EN version 46 sizes, BS EN 39, ArcelorMittal 31.
+- Hollow sections: EN 10210-2 and EN 10219-2, generic and manufacturer series (Tata Celsius / Hybox, British
+  Steel, V&M MSH, Condesa, Voestalpine, Ferona, ALUKÖNIGSTAHL, SZS RRW / RRK, Continental Steel), plus
+  EN 10305-5.
+- Several national or manufacturer copies of the same EN tables also exist (Ferona, Özkan, SZS, Macsteel).
+
+**AISC series** (Manual editions 13/14/15/16 and DG27):
+- W 274 / 273 / 283 / 289 (DG27: 119);
+- HP 11–22, M 16–18, S 28;
+- C 31–32, MC 39–40.
+
+**Parametric thin-walled shapes: 49 of 60 read.** Each entry below is the RSTAB name key, the number of
+parameters in brackets, and then any symbols read from screen.
+
+- **I and T shapes:**
+  - `I` (6): h, b, t_w, t_f, r1, r2
+  - `ITF` tapered flange (8): h, b, t_w, t_f, r1, r2, b1, s_f in %
+  - `IS` mono-symmetric (8): h, b_t, b_b, t_w, t_f,t, t_f,b, r1,t, r1,b
+  - `IU` unsymmetric (12): h, b_t,l, b_t,r, b_b,l, b_b,r, t_w, t_f,t, t_f,b, plus weld sizes
+  - `T` (5): h, b, t_w, t_f, weld a
+  - `TTF` (8)
+  - `TTFTW` (12)
+  - `TU` (7)
+  - `PI(A)` and `PI(B)`
+- **Channels, angles, Z and cold-formed:**
+  - `U`
+  - `UTF`
+  - `UU`
+  - `LE` equal angle
+  - `LU` unequal angle
+  - `LEL` lipped angle
+  - `Z` and `ZL`
+  - `C`
+  - `CU`
+  - `CL` (6): h, b, t, r_i, c, d
+  - `OMEGA` (5): h, b, t, r_i, c
+  - `OMEGASW` (6): h, t, r_i, c, c1, φ_CF
+  - `SIGMA` (8): h, b, t, r_i, c, h_e, h_c, b_c
+- **Hollow shapes:**
+  - `SHS` (3): h, t, r_i
+  - `RHS` (4): h, b, t, r_i
+  - `RHSU` (6): h, b, t_w,l, t_w,r, t_f,t, t_f,b
+  - `RIBHS`
+  - `THS`
+  - `PHS` polygon (3): n, D, t
+  - `CHS` (2)
+  - `EHS`
+  - `ANSECTOR`
+- **Welded and box girders:**
+  - `IS2FW`, `I2SF`, `IS1FES`, `IT`, `IS2SS`, `IS2WT`
+  - `UUESI`, `UUESOI`, `UUESO`
+  - box girders `CAJÓN(A/B/C/AX/BX)`
+  - `RHSPO` and `RHSPOI`
+
+The name syntax is `KEY p1/p2/…/flag`, where the trailing letter H/C means hot-rolled or cold-formed.
+Screens `c_pt_*.png` and `S_pt_*.png`.
+
+**Parametric solid shapes: all 45 of "Solid I" read.**
+- Rectangles and squares: `R_M1` (b, h), `RR_M1`, `RC_M1`, `SQ_M1`, `SQR_M1`.
+- T and double-T: `TR_M1`, `T_M1`, `TC_M1`, `TTF_M1`, `TTW_M1`, `TTWC_M1`, `TU_M1`, `TUOF_M1`, `TU2OF_M1`,
+  `DT_M1`, `DTC_M1`, `DTT_M1`.
+- I shapes: `ID_M1`, `I_M1`, `IC_M1`, `ITF_M1`, `IU_M1`, `IUC_M1` (18 parameters).
+- Round and oval: `CIRCLE_M1`, `HCIRCLE_M1`, `OVAL_M1`, `D_M1`, `HALFROUND_M1`, `HALFOVAL_M1`.
+- Other profiles: `L_M1`, `Z_M1`, `U_M1`, `UC_M1`, `UT_M1`, `RRO_M1`, `RROC_M1`.
+- Polygons, trapezoid and parabolic: `HEXAGON_M1`, `OCTAGON_M1`, `TRRA_M1`, `RPI_M1`, `RPO_M1`, `RPOI_M1`,
+  `TPI_M1`, `TPO_M1`, `PAR_M1`.
+
+The parameter count can be read from the default name, e.g. `IC_M1 1000/200/800/250/500/150/75/100/25/50` has
+10 parameters. "Solid II" (25: concrete box, double-T, multi-web …), Bars (11) and Composite (4) were not opened.
+
+**Built-up steel: 16 families.** Each family has a list of *combination types*. The partial sections are
+picked from the library and the parameters are spacing values plus the shear-connection stiffness t*.
+- `2I`: 2 I parallel (with or without interaction), I + ½I or 2×½I in a cross, 3 identical I, I + 2 I, I + I
+  in a cross, I + 2×½I on the flanges.
+- `2UO`: 2 U flanges out / in (with or without interaction), 2 U with a plate or a U between the webs,
+  2 U in a cross.
+- `IUD`: I + top U, flanges down / up.
+- `I2L`: I + 1 or 2 angles, long or short legs.
+- `2LHLO`: 2 equal angles, legs out / in or crossed (with or without interaction, rotated).
+- `2LSHLO`: 2 unequal angles in the same variants.
+- `I2F`: I + side plates, U + side plate.
+- `ICI-MAX`: I + cut I at maximum / minimum depth, I + vertical, horizontal or 2 horizontal plates, I + welded T.
+- `CIHF`: cut I + horizontal plate.
+- `CIMD`: cut I sections with modified depth.
+- `2RB`: 2 rounds, 2 squares, 2 hexagons, 2 flats (horizontal or vertical).
+- `2CHS`: 2 CHS, 2 SHS, 2 RHS (vertical or horizontal, with or without interaction).
+- `CRIF`: crane-runway I + welded flat, with or without 2 angles.
+- `PBF`: plate + 1 or 2 bulb flats or angles.
+- `TENDON-S`: tendon in a smooth or corrugated duct.
+- `SWB`: sinusoidal-web beam.
+
+Screen `64_builtup.png`.
+
+Not read: standardized timber and aluminium section libraries, sizes for categories 3 (from series 41) to 17
+(except joists), thin-walled shapes 50–60, Solid II, Bars, Composite. The raw series list (1 118 rows) stays in
+the session scratch folder and is not committed, because it is Dlubal library content.
+Bar: P4-03 (parametric families: use the name keys as the import/export mapping), P4-04 (EN / AISC series to
+rebuild from public tables), P4-06 (browser filters), P4-08 (built-up / composite).
 
 ## 4. Materials
 
 `material_database.db` is encrypted. The material families that each supported standard defines are listed
-below (grade names are public, taken from the standards). **RSTAB coverage must be confirmed in the Material
-Library dialog (P0-11).** Names seen on disk (conversion tables): S235JR, S355-K, S235H, Grade S275, COR-TEN B,
+below (grade names are public, taken from the standards). RSTAB coverage was confirmed in the Material
+Library dialog — see **§4.1 (UI observation P0-12)**. Names seen on disk (conversion tables): S235JR, S355-K, S235H, Grade S275, COR-TEN B,
 C12/15..C90/105, C30/37 | EN 1992-1-1:2004/A1:2014, C40/50 | SIA 262:2013, Concrete C../.. | DIN 1045-1:2008-08,
 B20/B35/B60 and A1000 | SP 63.13330.2018, C345 | GOST 27772-88, S255/S345 | SP 16.13330.2017.
 
@@ -235,6 +409,77 @@ B20/B35/B60 and A1000 | SP 63.13330.2018, C345 | GOST 27772-88, S255/S345 | SP 1
 | Glass / others | not needed for RSTAB (no glass design); user-defined isotropic linear-elastic | — |
 
 The temperature-dependent properties for fire come from EN 1993-1-2 Tab. 3.1, EN 1992-1-2 and EN 1995-1-2.
+
+### 4.1 RSTAB material library as seen in the UI (UI observation P0-12, 2026-12-05)
+
+Observed in *New material › library* ("Select material from library") of RSTAB 9.16, names/counts only (no
+property values recorded). Library layout: **filter panel** (Region · Material type · Material subtype · Standard ·
+Special category I–IV, plus two unlabelled filter toggles whose meaning was not read) | **series grid**
+(*Series · Standard · Region · Material type · Subtype*) | **material list** of the selected series with a search
+box. The *New material* dialog itself (outside the library) lets the user type a name that is matched against the
+library, or define a user material (type, model *isotropic linear elastic* default, values by hand); the
+library toolbar has favourite / new / copy buttons (not exercised).
+
+**Size:** 2 015 series. Series per material type (subtypes in brackets):
+
+| Type | Series | Grades counted | Notes / subtypes |
+|---|---|---|---|
+| Timber | 932 | not enumerated (see gap) | AWC sawn lumber 339, AWC glulam 53, AWC poles/piles 22, CSA sawn 72, CSA glulam 11, CLT 37, AS softwood 54, AS hardwood 152, glulam 21, solid timber 81, LVL 5 + 18 (N. America), solid wood panels 3, plywood 41, MDF 4, hardboard 1, medium board 1, particle board 4, OSB 10, SA pine/poles 3 |
+| Steel | 633 | 4 113 | carbon 385, low-alloy 5, stainless 243 series |
+| Aluminium | 183 | 969 | EN 485-2 (449 grades), ADM 2020 (256), CSA S157 (124), EN 1999-1-1 (121), GB 50429 (19) |
+| Prestressing steel | 61 | 278 | 2-/3-/7-wire strand, compact strand, wire, cold-drawn wire, bars, cables |
+| Sheet/membrane ("Lámina") | 30 | – | |
+| Reinforcing steel | 30 | 114 | |
+| Concrete | 26 | 354 | normal, lightweight, IS ordinary/standard/high-strength, SP fine-aggregate |
+| Soil | 22 | – | DIN 18196, EN 1997-1, GB 50007 |
+| Glass | 20 | 29 | DIN 18008-1, CEN/TS 19100-1, EN 572-1, EN 1748-1-1, ASTM E1300 |
+| Masonry | 20 | – | manufacturer series (brick works) |
+| Other metals | 18 | 227 | copper/copper alloys EN 1652 (198), NiCr EN 10095, cables/tie rods (Pfeifer, Jakob, Fatzer, Teufelberger, Lexco, Conex) |
+| Gas | 13 | – | |
+| FRP | 11 | – | pultruded basalt/carbon/glass, generic FRP |
+| Gypsum | 7 | – | Knauf, Rigips, Fermacell, EN 520 |
+| Fibre-reinforced concrete | 4 | 56 | C../.. L1/L2 and LC L1/L2 (DIN EN 1992 NA, EN 1992-1-1) |
+| BRB (buckling-restrained brace) | 2 | 2 | |
+| Plastics | 2 | – | pipe plastics |
+| Virtual joist | 1 | 1 | "Virtual Joist Girder (A992)", SJI 100-2020 |
+
+Series per region: USA 788, EU 436, Australia 218, Canada 197, China 86, Russia 75, Germany 54, none ("--") 40,
+India 21, Austria 20, Switzerland 19, Brazil 15, South Africa 13, Japan 11, Spain 6, Belgium 4, UK 3, Iceland 2,
+Singapore 2, Mexico 2, Portugal 1, Sweden 1, Cyprus 1. The *Standard* filter lists 240 distinct values: product
+standards (EN 10025-x, EN 10088-x, EN 10138-x, ASTM, GOST, GB/T, JIS, SANS …), design standards with material
+tables (EN 1992/1993/1999, AISC 360-10/16/22, AISI S100-16, ACI 318-14/19/25, CSA, NDS-2018/2024, AS 1720, SP …),
+national-annex variants (BS EN, DIN EN, NBN, CYS, SS-Singapore, ÍST, NP …), German approvals (Z-30.3-6 stainless,
+Z-14.7 cables, Z-70.3 glass …), ETAs, and manufacturer names (timber products, cables, masonry). Material names
+in a series often carry a suffix that says which properties are missing for that grade (e.g. "without R_p1.0,
+A_transversal") — the library tolerates incomplete property sets per grade.
+
+**EN grade lists seen (names only, all public in the cited standards):**
+- *Structural steel*: EN 1993-1-1:2005 NA variants (BS/CYS/SS) – 53 grades (S235…S460 incl. N/NL, M/ML, W, Q/QL/QL1,
+  H hollow per EN 10210-1/10219-1); EN 1993-1-1:2022 – S235…S700 + MC/NC (25); EN 1993-1-12 – S500…S700 Q/QL/QL1/MC (17);
+  EN 10025-2 (S235JR…S500J0, 15 + E295/E335/E360 + S185), -3 (N/NL, 8), -4 (M/ML, 10), -5 (weathering W/WP, 19),
+  -6 (Q/QL/QL1 S460…S960, 21); EN 10149-2/-3 (MC/NC); EN 10210-1 / EN 10219-1 hollow; EN 10346 coated sheet
+  (DX, HX, HCT, HDT, S…GD); NBN EN 1993-1-1 ANB (54).
+- *Stainless*: EN 10088-2/-3/-4/-5, EN 10028-7, EN 10216-5, EN 10217-7, EN 10222-5, EN 1993-1-4:2007 and :2025
+  (12 series each), DIN EN 1993-1-4/NA; names by steel number family "1.40xx … 1.49xx" with product form (C/H/P,
+  bars, strip).
+- *Concrete*: EN 1992-1-1:2004/A1:2014 C12/15…C100/115 (15), LC12/13…LC80/88 (13); EN 1992-1-1:2023 C12/15…C100/115;
+  BS EN / SS EN NA add C8/10, C28/35, C32/40 (17); DIN EN NA (15 + LC 13); SIA 262 (16).
+- *Reinforcing steel*: EN 1992-1-1:2004 B550S/M(A/B), B500S/M(A/B/C), B420S, B450S (14); EN 1992-1-1:2023 B400…B700
+  classes A/B/C (18); DIN NA (10); NP NA A400/A500 (5); SIA 262 (4); SAS670 (ETA / Z-1.1-267).
+- *Prestressing*: EN 10138-2 wire Y1570C…Y1860C plain/indented; EN 10138-3 3- and 7-wire strand Y1700…Y2160;
+  EN 10138-4 bars Y1030H…Y1230H plain/ribbed; EN 1992-1-1 / DIN NA St-grades (wire, strand, bar); DYWIDAG ETAs.
+- *Aluminium*: EN 1999-1-1:2007 EN AW-xxxx with tempers (116 + L/T variants); EN 485-2:2016 EN AW-1050A … 7xxx
+  by temper (82 series, 449 grades).
+- *Timber EN* (series names; grades from the standards): EN 338 softwood C, hardwood D, tension T; EN 14080 GL c / GL h;
+  EN 12369-1 OSB/2-4, particle board P4-P7, MDF, hard/medium board; EN 12369-2 plywood (EN 636 classes);
+  EN 12369-3 solid wood panels; DIN Z-9.1-679 beech glulam; SIA 265; manufacturer CLT/LVL products.
+- *Glass*: CEN/TS 19100-1 (float, drawn sheet, patterned, wired, heat-strengthened, toughened), DIN 18008-1
+  (+ borosilicate, chemically strengthened, laminated), EN 572-1 soda-lime silicate.
+
+**Gaps:** timber grade names per series were not enumerated (932 series; a first sweep went out of sync and was
+discarded); soil, masonry, gas, gypsum, membranes not opened. Raw lists stay in the session scratch folder (not
+committed: they are Dlubal's library content).
+Bar: P4-05 (material library), P4-09 proposed (library browser UX).
 
 ## 5. Load zones: snow, wind, seismic (P5-09, P5-10, P8-04)
 
@@ -376,9 +621,16 @@ NA text, which is easier than GIS. Proposed task P5-14.
   library should ship only redistributable records and a downloader for the rest (proposed P8-10).
 
 ## 7. Joists (P4-04)
-`joist_database.db` is encrypted, 12.9 MB. These are expected to be US open-web steel joists (SJI K, LH, DLH series, joist
-girders, possibly CJ composite joists). **Source:** SJI Standard Specification (ANSI/SJI 100) load
-tables (public PDFs from SJI) and manufacturer catalogues (Vulcraft, Canam). The contents must be confirmed in the UI (P0-11).
+`joist_database.db` is encrypted, 12.9 MB. **UI observation P0-12:** the section library category "Virtual joists" has
+2 series, both standard **SJI-2010**, region USA:
+- **VJ** (virtual joists), 1 236 sizes, named "VJ 20-1" … "VJ 120-18";
+- **VJG** (virtual joist girders), 3 978 sizes, named "VJG 20-1" … "VJG 120-78".
+
+The material library has a matching series "Virtual Joist Girder (A992)" (SJI 100-2020) and the member type list
+includes *Joist*. So RSTAB models joists as equivalent "virtual" beam sections (depth-weight style designation), not
+as trusses. **Source for Bar:** SJI Standard Specification (ANSI/SJI 100) and the SJI virtual joist tables (public
+from SJI), plus manufacturer catalogues (Vulcraft, Canam, New Millennium). K/LH/DLH series names were not seen as
+separate series.
 
 ## 8. Blocks, component series, joint templates, load models
 

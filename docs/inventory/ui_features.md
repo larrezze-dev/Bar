@@ -888,12 +888,13 @@ Covered: complete main menu (no-document and document states), table-dock menus 
 toolbar groups, navigator Data/Display/Views trees, Base data (all 9 tabs incl. full standard-group and
 national-annex lists), ~60 object/settings/wizard dialogs with tabs, options and combo lists.
 
-Not reached (and why):
+Not reached in pass 1 (and why) — **pass 2 (2026-12-05) closed most of these, see §10 and
+`docs/inventory/design_config.md`, `docs/inventory/content.md` §3/§4/§7**:
 - **Navigator Results / Printout report tabs, Results menu content, result dialogs and result tables** — require
-  a calculated model; building one through chained UI dialogs was out of scope for this pass.
-- Material / section **library browsers** and the section-type sub-dialogs (parametric, built-up).
+  a calculated model; building one through chained UI dialogs was out of scope for this pass. → §10.
+- Material / section **library browsers** and the section-type sub-dialogs (parametric, built-up). → content.md.
 - **Design add-on configuration dialogs** (ULS/SLS/fire configurations, design situations per add-on, design
-  run/results windows).
+  run/results windows). → design_config.md.
 - Display-navigator content for non-empty models (RSTAB only lists applicable branches).
 - Some numeric spin-box defaults (UIA limitation) — names of default objects encode most of them.
 - Table-dock group/category combos do not expose items to UIA (captured via *Go to* menu instead).
@@ -917,3 +918,267 @@ Not reached (and why):
 | §5.24–5.25 design objects | P9-01..P9-07, P9-10, P9-13 |
 | §6 calculation | P2-06, P3-12 |
 | §7 units/options | P1-01, P1-10, P3-01 |
+
+---
+
+## 10. Results (pass 2, P0-11)
+
+> Captured 2026-12-05 on a **scratch copy** of the bundled example `Steel Structures\Example-01-EN-CEN.rs9`
+> (2D roof truss, HEB/SHS members, S355, 7 LCs, generated COs, Steel design EN 1993 | CEN | 2015-06 with
+> design situations DS1 ULS 6.10 and DS2 SLS characteristic). *Calculation › Calculate all* ran the static
+> analysis **and** the steel design in a few seconds. The copy was closed with "Save changes? → No" (the file on
+> disk is unchanged). Screens: `reference/ui/pass2/` (git-ignored). Same method as pass 1 (UIA tree + PrintWindow);
+> Qt tree rows were read through the tree's UIA *GridPattern* (all rows incl. off-screen ones) and expanded by
+> mouse messages posted to RSTAB's own window. Table grids are **not** exposed to UIA, so table column headers
+> were read from cropped screenshots. Lists below contain only what the example exercises (e.g. only the
+> steel check types that occur in this model).
+
+### 10.1 Navigator – Results tab
+A new bottom tab (4th tab, "Results") appears once results exist. Its header combo selects the **result
+category** = analysis type or design add-on that has results (here: *Static analysis*, *Steel design*), with
+◀ ▶ buttons. The tab has two trees: upper = *what* to show (radio/check items), lower = *how* to show it.
+
+**Static analysis – what to show**
+```
+Global deformations: |u| (default) · uX · uY · uZ · φX · φY · φZ
+Members
+  Local deformations: ux · uy · uz · φx · φy · φz
+  Internal forces: N (default) · Vy · Vz · MT · My · Mz
+  Strains: εx · γxy · γxz · κx · κy · κz
+  Stresses
+    Basic stresses: σx · τxy · τxz
+    Elastic stress components: σx(N) · σx(My) · σx(Mz) · σx(N+My) · σx(N+Mz) · σx(My+Mz) · σx(N+My+Mz) ·
+      σx,tot · τxy(Vy) · τxy(Vz) · τxz(Vy) · τxz(Vz) · τxy(Vy+Vz) · τxz(Vy+Vz) · τ(MT) · τ(Vy+Vz) · τtot
+    Elastic equivalent stress: σeqv,von Mises · σeqv,Tresca · σeqv,Rankine
+Support reactions
+  Nodal supports: Local (default) / Global · Px · Py · Pz (on) · Mx · My · Mz
+  Resultant: P · Components PX · PY · PZ · MX · MY · MZ
+```
+(The *Result diagrams* window additionally offers **Contact forces** px · py · pz · mx for members.)
+
+**Static analysis – how to show (display options)**
+```
+Result values [on] (units) · Title information [on] · Max/min information [on]
+Deformation: Members (lines / section / coloured section [+separation lines] / extremes / local torsional
+  rotations) · Node displacements (connection lines) · Extreme displacement (connection line)
+Members: two-coloured · with diagram (default) · without diagram · coloured section (+separation lines) ·
+  filled result diagram [on] · hatching [on] · section cuts · plastic-stress smoothing [on] · inner edges ·
+  all values · extreme values · results on couplings · results at intermediate points (+values) · draw in
+  plane of active view
+Dimensioning: results on members
+Display type: Iso-surfaces (default; separation lines, grey zone transparent / 1‰ / 2‰ / 5‰ / 1% / 2% / 5% /
+  10% / 20% / 50%, smooth colour transition with smoothing level standard / fine / finest, incl. grey zone,
+  transparent) · Iso-lines · Off
+Support reactions: with sign
+Result sections & versions: global extremes [on] · local extremes · all values · actual [on] · planar
+  distribution constant (mean) / linear · filled diagram · hatching · draw in foreground
+Clipping planes: contours
+```
+
+**Steel design – what to show**
+```
+Design situations: max of all DSs (default) · max of selected DSs › DS1 ULS (STR/GEO) 6.10 · DS2 SLS char.
+Design checks
+  On members
+    Ratio envelope › max of all values › max of all checks (default) | max of all checks without errors ·
+                    max of selected checks
+    Ultimate limit state
+      Section checks: SP1100.00 tension EN 1993-1-1 6.2.3 · SP1200.00 compression 6.2.4 · SP3100.02 shear
+        in z 6.2.6(2) plastic · SP4100.03 bending about y 6.2.5 plastic · SP6500.02 bending y + axial + shear
+        6.2.9.1/6.2.10 plastic
+      Stability: ST1100.00 flexural buckling about principal y 6.3.1 · ST1300.00 flexural buckling about
+        principal z 6.3.1 · ST2100.00 lateral-torsional buckling 6.3.2.1 · ST3100.00 bending + buckling about
+        principal axes 6.3.3 · ST4100.01 compression and/or bending 6.3.4 general method
+    Serviceability limit state: SE0100.00 negligible deflections · SE1100.00 deflection in z direction
+Additional member results
+  Mode shapes (from the LTB eigen-analysis): per selected check (default) / per governing check / per single CO
+  Section classification of members: max of all COs / per single CO
+```
+Check IDs follow a pattern *family letters + 4-digit number + .variant* (SP = section proof, ST = stability,
+SE = serviceability). Display options for design add-ons are the same tree minus deformation/support items,
+plus *Mode-shape scaling*.
+Bar: P7-02, P9-13 (check-type catalogue/IDs), P9-01, P9-02. Screens `03_navres_exp.png`, `04_nav_steel.png`.
+
+### 10.2 Navigator – Display tab with a model (only applicable branches are shown)
+In addition to the empty-model tree of §2.2:
+- **Model › Basic objects**: Nodes (by node type: standard, between two nodes, between two points, on member)
+  · Members: *member types* filter (beam, rigid, rib, truss, truss N-only, BRB, tension, compression,
+  buckling, couplings ×4, cable, cable on pulleys, spring, damper, result beam, result line, load transfer,
+  joist, definable stiffness) · rib section · member orientations · member axis systems xyz / xuv / auxiliary
+  x'y'z' (+indices) · centre lines · bottom fibres · outlines (+fill) · material name · section name ·
+  integration zone · colour-distinguished front faces · Member sets: axis systems, continuous members
+  (+orientation), member groups, generated sets, name.
+- **Types for nodes**: nodal supports (axis systems + indices, spring constants + units, columns).
+- **Types for members**: hinges (+descriptions), eccentricities, design supports.
+- **Steel design**: effective lengths (supports in principal / geometric axes, support axes, spring constants,
+  descriptions, factors k_y/u, k_z/v, k_y, k_z, k_T, lengths L_cr,y/u … L_cr,T) · boundary conditions.
+- **Loads**: object loads › nodal loads / member loads (+load axis systems).
+- **Numbering**: per object family incl. member / material / section numbers and steel-design objects.
+- **Colours of rendered objects by** › *object property*: node (display properties, node type, coordinate
+  system, support type) · member (material, member type, rotation type, section distribution, **section**
+  (default), hinge type, eccentricity type, steel effective-length type) · member set; layers; visibilities.
+- **Rendering**: model wireframe/solid (transparent; members as centroid axes / outlines / sections /
+  sections with edges) · supports (empty / transparent / transparent with edges) · loads (empty /
+  transparent fill) · shading of results · lighting (main + 5 lights, dynamic shadows, results) · reference
+  environment. **Preselection**.
+Bar: P3-11, P3-07.
+
+### 10.3 Results menu and result toolbar
+*Results* menu (model with results): Result table manager… · Deformations [toggle] · Result animation ·
+Results on members [toggle] · Support reactions [toggle] · Result diagrams for selected members… · … for
+selected member sets… · Display options › iso-surfaces / iso-lines / off · Delete all results. (The toggles are
+disabled while a design add-on is the active result category.) *View* keeps *Show results* / *Show result
+values*. The calculated example also shows the *Results* toolbar and a **Control panel** dock (§10.6).
+Bar: P7-02, P3-12.
+
+### 10.4 Result tables
+Result tables live in the normal Tables dock; the first combo switches the **group** (Structure, …, *Static
+analysis*, *Calculation overview*, *Steel design*, *Parts lists* …), the second the table **category**, a third
+combo the LC/CO/DS (static) – each with ◀ ▶. Each table has bottom tabs for its sibling tables ("3 of 6").
+The **Result table manager** dialog defines *table sets* (set list with new/copy/rename/delete) and per result
+category a check-tree of which tables are visible.
+
+Table catalogue (all tables offered by the manager; ✔ = also present in the example's *Go to* menu):
+
+| Category | Group | Tables |
+|---|---|---|
+| Static analysis | Overview | Summary ✔ · Calculation diagrams |
+| | Results by node | Global deformations ✔ · Support forces ✔ · Support forces with foundation load |
+| | Results by member | Global deformations ✔ · Local deformations ✔ · Local plastic deformation ratios · Internal forces ✔ · Strains ✔ · Contact forces · Internal forces by section ✔ · Internal forces by member set ✔ · Member hinge deformations · Member hinge forces |
+| Calculation overview | Overview | Calculation overview ✔ (all add-ons, ratio filter) |
+| Parts lists | Structure | Members by material ✔ · Member sets by material ✔ · All by material ✔ |
+| Steel design | Overview | Errors and warnings · Invalid / deactivated ✔ |
+| | Stress ratios on members | by design situation · by loading · by material · by section · by member · by member set · by location (all ✔) |
+| | Stress ratios on member representatives | by DS · loading · material · section · representative member · location |
+| | Stress ratios on member-set representatives | by DS · loading · material · section · representative set · location |
+| | Governing results | Internal forces by member ✔ · by member end ✔ · by member set ✔ · by member-set end ✔ · by representative member / end · by representative set / end · Governing loading ✔ |
+| | Slenderness | by member · by member set · by representative member · by representative set (off by default) |
+| | Seismic requirements | Stability bracing by member / set · Moment-frame connection by member / set · Brace connection by member / set · BRB connection by member / set |
+| | Input data (tables) | Design situations · Objects to design · Objects to exclude · Materials · Sections · Effective lengths · Boundary conditions · Local section reductions · ULS configurations · SLS configurations · Fire-resistance configurations · Members · Member sets |
+
+Column layouts (read from screen; units as displayed with the default unit set):
+- **Summary**: Description · Value · Unit · Notes (rows: sum of loads / sum of support forces per direction …).
+- **Nodes | Global deformations**: Node No. · |u| · uX · uY · uZ [mm] · φX · φY · φZ [mrad] · Node comment.
+- **Nodes | Support forces**: Node No. · PX · PY · PZ [kN] · MX · MY · MZ [kNm] · Node comment.
+- **Members | Global / Local deformations**: Member No. · Node No. · Location x [m] · (marker column) · |u| ·
+  ux/uX · uy/uY · uz/uZ [mm] · φx · φy · φz [mrad] · Section (material) | member comment.
+- **Members | Internal forces**: Member No. · Node No. · Location x [m] · (extreme marker) · N · Vy · Vz [kN] ·
+  MT · My · Mz [kNm] · Section (material) | member comment. Rows: member header row then one row per
+  division point; a marker column flags max/min.
+- **Members | Strains**: Member No. · Node No. · x [m] · εx · γxy · γxz [‰] · κx · κy · κz [mrad/m].
+- **Internal forces by section / by member set**: Section No. *or* Member set No. · Member No. · Node No. ·
+  x [m] · N · Vy · Vz · MT · My · Mz.
+- **Calculation overview**: Add-on · Object type · Objects No. · Location [m] · Design situation · Loading No. ·
+  Design ratio η [–] · Design check type · Description. Toolbar filter: none / max / ≤ 1 with the current
+  maximum (e.g. 0.903).
+- **Parts list | Members by material**: Material No. · Material name · Section name · Members No. · Quantity
+  Q [–] · Length L [m] · Unit surface area Am [m²/m] · Volume V [m³] · Unit mass M [kg/m] · Member mass M [t] ·
+  Total length LΣ [m] · Total surface AmΣ [m²] · Total volume VΣ [m³] · Total mass MΣ [t].
+  **All by material**: Material No. · Material name · Type · Coating CΣ [m²] · Total volume VΣ [m³] · Total mass MΣ [t].
+- **Steel | Invalid/deactivated**: Object type · Objects No. · Error type · Description.
+- **Steel | Stress ratios by DS / loading / material / section / member / member set / location**: leading key
+  column (DS / Loading No. / Material No. / Section No. / Member No. / Member set No.) · Member set No. ·
+  Member No. · Location x [m] · Stress point No. · Design situation · Loading No. · Design ratio η [–] (with
+  colour bar and ✔/✖) · Design check type (ID) · Description. Ratio filter toolbar (none / max / ≤ 1).
+- **Steel | Governing internal forces by member / member end**: Member No. · x [m] · Stress point No. · DS ·
+  Loading No. · N · Vy · Vz [kN] · MT · My · Mz [kNm] · η · Check type · Description.
+- **Steel | Governing loading**: Loading No. · DS · η · Check type · Description · Location.
+- **Steel input | ULS / SLS / fire configurations**: Config No. · Name · Assigned to members / member sets ·
+  Options · Comment. **Members**: Member No. · ULS configuration · SLS configuration · fire configuration ·
+  Options · Comment. **Objects to design**: Object type · Calculate all · Selected objects · To calculate ·
+  Removed from calculation · Invalid / deactivated.
+
+Table-dock extras with results: toggles *Show results*, *Show result values*, *Only marked rows*, *Only
+selected objects (all tables)*, *Only visible objects*, *Show colour scale*; buttons *Solver flow charts*
+(static), *Export table to Excel*, *Import from Excel*, *Export/Import dialog*, *Result table manager*,
+*Units & decimals*, *Select object in graphic*. Design tables add toggles **Check details**, **Diagram in
+section**, **Material info**, **Section info**, **Fire temperature curves** and a button *Result diagrams with
+the check's internal forces*.
+Bar: P7-03, P7-04, P9-13, P7-10 (parts lists), P10-02 (Excel). Screens `S_static.png`, `S_steel1.png`,
+`S_steel2.png`, `10_rtm*.png`.
+
+### 10.5 Result diagrams window (*Results › Result diagrams for selected members…*)
+Separate dock-able window. Left: **result diagram sets** (set combo + new/copy/rename/delete; default set
+"1 Quick view") and a *To display* check-tree identical to the navigator tree of the chosen category (for
+steel: DS selection, ratio envelope, every check type). Toolbar: category combo (static / steel design),
+object kind (results on members / on member sets, for steel: ratios on members / on member sets), member
+list (e.g. `39,16-1,30-33,…`) with ◀ ▶ and *pick in graphic*, *Sync with navigator*, print (printer / report
+/ PDF / clipboard / file / drawing sheet), zoom in/out, display properties, **Consecutive / Overlapped /
+Overlapped – envelope only / Overlapped – descriptions**, invert x orientation, vertical axis, min/max as zero
+level, smoothing **off / linear / constant** + *edit smoothing intervals* + *smoothed intervals* toggle,
+show colour scale, units. Right: one diagram per selected result over the developed member chain (x axis
+with member labels), each with a value table x [m] / value (e.g. η) and max/filter buttons; a position combo
+x [m] steps through division points; status bar shows start/end coordinates.
+Bar: P7-02, P7-08, P9-13. Screens `11_resdiag*.png`.
+
+### 10.6 Control panel (colour scale) and result colours
+The *Control panel* dock (right) has 4 tabs: (1) **colour scale** of the current result (value bands with %
+share of members per band, slider handles), with an *edit* button; (2) **display factors** (scaling of result
+diagrams/deformations, "results" toggle); (3) **colours of rendered objects** legend (e.g. by section); (4)
+**result filter**: show results on members / member sets for *all* / *current selection* / *number list*
+(e.g. 1-3,8) / *object selection* / *none*.
+**Edit result colours** dialog: refer to *max/min* · *limits* (+)/(−) values (default 1.000 / 0.000 for
+ratios) · *individual value set*; colour-scale editor with 12 bands and editable boundary values; *current
+colour set* (e.g. "2 – Default | Ratio (11 colours)") and *current value set* with new/copy/edit/delete.
+Bar: P7-02. Screens `23_cpanel_*.png`, `24_colorscale.png`.
+
+### 10.7 Design check details (steel)
+Toggle *Check details* in a design table → window **Check details | Members | Steel design | EN 1993 | CEN |
+2015-06**. Left "Show" pane: design situation, loading (CO with formula), member set No., member No. (pick),
+location x [m] (steps, relative x/x₀ toggle), section stress point, and the **check** combo (ID + ratio + ✔).
+Tabs **Check details** and **Checks at location**. Middle: collapsible tree — *Material properties* (grade |
+standard), *Section properties* (section | product standard), *Design internal forces* (NEd, Vz,Ed, Vy,Ed, TEd,
+My,Ed, Mz,Ed with "negligible" flags), *Section classification*, *Check values* (each with symbol, value, unit,
+clause reference such as "[1], 6.2.3, Eq. 6.6"), final **design ratio η ≤ 1 ✔**, *References* ([1] EN
+1993-1-1:2005). Right: the same check typeset as formulas with substituted numbers, a symbol legend and the
+reference list; buttons for formula display variants and print. Toolbar: sync with table / dialogs, colour
+scale, diagram in section, material info, section info, fire curves, open result diagrams with the check's
+internal forces; Excel export.
+Bar: P9-13 (check details with formulas), P7-06. Screen `26_checkdetails.png`.
+
+### 10.8 Printout report
+*File › New detailed report* opens the **Detailed report manager** (list of reports left; No., name).
+**Report elements** check-tree (defaults pre-ticked by RSTAB in brackets):
+```
+Model. Location [✓] · Model. Parameters · Model. Base data · Member divisions for calculation ·
+LC&CO settings · Terrain
+Basic objects [✓]: Materials ✓ · Sections ✓ · Nodes · Members ✓ · Member sets ✓
+Types for nodes: Nodal supports ✓ · Types for members: Hinges ✓ · Eccentricities · Design supports ✓
+LCs & combinations: Load cases ✓ · Actions ✓ · Design situations · Action combinations · Load combinations ·
+  Static analysis settings ✓ · Combination wizards ✓
+Loads: one folder per LC › nodal loads / member loads
+Guide objects: Coordinate systems ✓
+Parts list: members by material (overview / totals) · member sets by material (overview / totals) · all by material ✓
+Static analysis results: Summary ✓ · Nodes global deformations · Support forces ✓ · Members global / local
+  deformations · Internal forces · Strains · Internal forces by section ✓ · by member set
+Steel design: Effective lengths ✓ · Boundary conditions ✓ · Global parameters · Objects to design ✓ ·
+  Design situations ✓ · Materials ✓ · Sections ✓ · ULS configurations ✓ · SLS configurations ✓ ·
+  Results: invalid/deactivated · ratios by DS / loading / material / section / member set ✓ / member ✓ /
+  location · slenderness by member / member set · governing internal forces by member / member end /
+  member set / member-set end · governing loading
+Calculation overview ✓ · Graphic ✓
+```
+Each element has deeper levels (per object selection) and a right-hand parameters pane: name, **page and
+sheet numbering** (prefix/suffix per element, e.g. "MO" model, "RE" results, "AC" steel; options global /
+page prefix / suffix / sheet prefix / suffix) and element-specific **options**: object tables → *only
+assigned objects*, *filter*, *show comments*; result tables → *filter*, *use result filters of current table
+set*, *results sorted by object then loading*, *loading* (selection), *use principal member axes instead of
+geometric*, *load increments*; design tables → *filter*, *use table-set filters*, **intermediate results**
+(= print check details). Footer: help, open/save report templates, print settings, language, *Print*,
+*Save and show*.
+*Save and show* opens a separate **report viewer** process (window "Report – [1]", 49 pages for the example):
+menus Report / Edit / View / Go to / Insert; toolbar open, delete, print, printer setup, page navigation,
+zoom, refresh/unlock/lock pictures, edit multi-print, page scrolling, one-click selection, edit report,
+refresh, auto-refresh, fit page; a report navigator tree (Cover page, Contents, RSTAB, chapter "A Model.
+Location" …); status bar "MODEL · Pages: n · Page: k". The viewer belongs to a different process, so per the
+safety rules its menus (export formats) were **not** opened — gap, see §10.10.
+Bar: P7-06, P7-12, P9-13. Screen `20_report_mgr.png`.
+
+### 10.9 Steel design configuration (ULS/SLS) – see `docs/inventory/design_config.md`.
+
+### 10.10 Not reached in pass 2
+- Report viewer menus/export formats and print-dialog options (other process; not driven).
+- Result animation dialog and result-section objects (static result category had to be active; not opened).
+- Result tables of other analysis types (modal, stability, spectral, time history, pushover) and other add-ons
+  (concrete, timber, aluminium, foundations, stress-strain) — the example only has static + steel results.
+- Table cell contents (numbers) were deliberately not recorded.

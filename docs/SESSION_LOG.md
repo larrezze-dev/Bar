@@ -11,6 +11,14 @@ Template for each entry (keep the `## ` heading format — the dashboard parses 
 - Qué puedes probar: (pasos exactos, en español)
 ```
 
+## 2026-12-05 — Sesión 1c — Exploración de resultados, bibliotecas y diseño (P0-11, P0-12)
+- Hecho: exploración automática de RSTAB (solo UI Automation dirigida a RSTAB, sin teclado/ratón global, sin guardar nada). P0-11: árbol de resultados, menú Results, catálogo de tablas de resultados con columnas y unidades, diagramas de resultados, escala de colores, detalle de comprobaciones de acero con cláusulas e informe de impresión (`docs/inventory/ui_features.md` §10). P0-12: biblioteca de materiales (2 015 series, recuentos por tipo), perfiles (182 formas, 1 118 series de acero normalizadas, recuentos de tamaños I/U/T), formas paramétricas y compuestas, viguetas SJI (VJ/VJG), configuración de diseño de acero EN 1993 (`content.md` §3.5/§4.1/§7, nuevo `design_config.md`). 9 tareas nuevas en TASKLIST (P0-13, P4-09..11, P7-13/14, P9-19..21).
+- Decisiones: RSTAB 9.16 no tiene módulo de diseño de vidrio ni de uniones de acero → P9-08 se limita a grupos de combinación de vidrio. Las listas completas de materiales/perfiles de Dlubal no se copian al repo (solo recuentos y nombres de familias).
+- Incidentes: ninguno. Ninguna entrada fue a ventanas ajenas; se cancelaron dos avisos de copia de seguridad automática de RSTAB; RSTAB quedó cerrado como estaba.
+- Bloqueos: P0-07/P0-08 siguen esperando la clave de API de Dlubal. Huecos: diálogos de configuración de hormigón/madera/aluminio/cimentaciones y fuego (→ P0-13).
+- Siguiente paso: empezar P1 (unidades, almacén de objetos, deshacer/rehacer); P0-13 cuando convenga.
+- Qué puedes probar: abre `progress.html` (P0 casi completa, 177 tareas). Puedes leer `docs/inventory/design_config.md` para ver la configuración de diseño de acero detectada. La app `C:\_MyFiles\Coding\Bar\build\debug\bin\Bar.exe` no cambia en esta sesión.
+
 ## 2026-12-05 — Sesión 1b — La app compila y arranca
 - Hecho: Qt 6.12 compilado con vcpkg (1,4 h, una compilación a la vez por falta de RAM). Bar compila sin avisos (warnings como errores), 2 tests unitarios OK, la ventana arranca (prueba automática con captura `tools/smoke_gui.ps1`). Corregido el despliegue de plugins de Qt (plataforma y estilo). `tools/check.ps1` completo en verde. P0-01, P0-02, P0-09 terminadas.
 - Decisiones: directiva del usuario — la API de Dlubal solo para desarrollo, nunca en el producto (CLAUDE.md §2, comprobación automática en check.ps1). Commits y push automáticos tras cada tarea (CLAUDE.md §7).
