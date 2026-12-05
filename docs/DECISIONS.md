@@ -44,6 +44,9 @@ saving. RSTAB results are committed as golden files so normal test runs make zer
 `--dry-run` validates models against the API schema offline (part of `tools/check.ps1`).
 **Consequences:** the key lives only in `%LOCALAPPDATA%\Dlubal\api\config.ini` (outside the repo).
 If the Free quota proves too small, batch oracle runs monthly or ask the user about a paid plan.
+**User directive (2026-12-05):** the API is allowed for development only; the final product must not
+use it. Enforced by layout: API code only in `tests/oracle/` and `tools/`; `src/` has no Dlubal
+dependency; CI/`check.ps1` must pass without RSTAB.
 
 ---
 ## Open questions

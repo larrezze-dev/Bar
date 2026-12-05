@@ -22,6 +22,10 @@ if ($Format) {
         Get-ChildItem src, tests -Recurse -Include *.cpp, *.hpp, *.h | ForEach-Object { clang-format -i $_.FullName }
     }
 }
+Step 'product independence (no Dlubal API/files in src/)' {
+    $hits = Get-ChildItem src -Recurse -File | Select-String -Pattern 'dlubal|RSTAB 9|rstab9|WebServiceGrpc' -SimpleMatch:$false
+    if ($hits) { $hits | ForEach-Object { Write-Host $_ -ForegroundColor Red }; $global:LASTEXITCODE = 1 } else { $global:LASTEXITCODE = 0 }
+}
 Step "configure ($Preset)" { cmake --preset $Preset }
 Step "build ($Preset)"     { cmake --build --preset $Preset }
 Step 'unit tests'          { ctest --preset $Preset }

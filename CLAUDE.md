@@ -46,6 +46,12 @@ NOT ALLOWED
 - Copying icons, images, report templates, translations (`*.qm`) or other Dlubal assets.
 - Bypassing licensing or the API subscription check.
 
+**Dlubal API = development tool only (user directive, 2026-12-05).** The Dlubal API may be used
+freely during development (oracle tests, data discovery), but **the Bar product must never use it**:
+no runtime calls, no linking/bundling of `dlubal.api`, gRPC stubs or Dlubal files, no feature that
+needs RSTAB installed. All API code lives only in `tests/oracle/` and `tools/`, never in `src/`.
+Bar must build, run and pass its tests on a machine without RSTAB (golden data covers the oracle).
+
 If a task seems to need something on the NOT ALLOWED list, stop, record it in
 `docs/DECISIONS.md` as an open question, and pick an allowed route (manual + textbook + oracle testing).
 
