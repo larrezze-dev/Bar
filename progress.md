@@ -1,16 +1,16 @@
 # Progreso — Bar
 
-_Generado automáticamente por `tools/update_progress.py` el 2026-12-05 21:53. No editar a mano._
+_Generado automáticamente por `tools/update_progress.py` el 2026-12-05 22:00. No editar a mano._
 
-**Avance global (ponderado): 5.1 %**  `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+**Avance global (ponderado): 5.5 %**  `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
-Tareas: 8 hechas · 1 en curso · 1 bloqueadas · 168 en total
+Tareas: 8 hechas · 3 en curso · 1 bloqueadas · 168 en total
 
 ## Fases
 
 | Fase | Nombre | Avance | Hechas / Total |
 |---|---|---|---|
-| P0 | Bootstrap, toolchain & discovery | `██████████████░░░░░░` 72.0 % | 8 / 12 |
+| P0 | Bootstrap, toolchain & discovery | `████████████████░░░░` 78.0 % | 8 / 12 |
 | P1 | Core & model | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 16 |
 | P2 | Linear static solver | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 15 |
 | P3 | GUI shell & graphic editor | `░░░░░░░░░░░░░░░░░░░░` 0.0 % | 0 / 16 |
@@ -27,6 +27,8 @@ Tareas: 8 hechas · 1 en curso · 1 bloqueadas · 168 en total
 ## En curso
 
 - **P0-08** Neutral test-model format (JSON, see tests/oracle/FORMAT.md) + RSTAB builder; export the bundled example .rs9 models to neutral format
+- **P0-11** UI discovery pass 2 on a calculated model: Navigator Results/Printout tabs, Results menu, result tables & dialogs → ui_features.md
+- **P0-12** UI discovery: material/section library browsers (families, grades, counts), parametric/built-up section dialogs, joist series, design add-on configuration dialogs per standard
 
 ## Bloqueadas
 
@@ -34,11 +36,11 @@ Tareas: 8 hechas · 1 en curso · 1 bloqueadas · 168 en total
 
 ## Próximas tareas
 
-- **P0-11** UI discovery pass 2 on a calculated model: Navigator Results/Printout tabs, Results menu, result tables & dialogs → ui_features.md
-- **P0-12** UI discovery: material/section library browsers (families, grades, counts), parametric/built-up section dialogs, joist series, design add-on configuration dialogs per standard
 - **P1-01** core/units: SI internal, unit systems, display units & decimals per quantity
 - **P1-02** core/ids & object store: typed tables, numbering, comments, user-defined names
 - **P1-03** Command layer with undo/redo, macro commands, change events
+- **P1-04** Model base data: model type (3D, 2D XZ, 2D XY, 1D), gravity axis, standards selection, add-on activation
+- **P1-05** Objects: node (types: standard, on member, between two nodes), coordinate systems
 
 ## Últimas sesiones
 
