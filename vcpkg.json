@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "bar",
+  "version-string": "0.0.1",
+  "description": "Bar - structural analysis and design of frame and truss structures",
+  "builtin-baseline": "917aa2532a5b0cbdd369000f884c62a74c41b683",
+  "dependencies": [
+    "eigen3",
+    "gtest",
+    "sqlite3",
+    {
+      "name": "qtbase",
+      "features": ["widgets", "opengl"]
+    }
+  ]
+}
